@@ -8,7 +8,7 @@ What these do check is the kind of thing that breaks quietly: an endpoint that
 answers with the wrong shape, a model that has silently been swapped, or a
 score that no longer distinguishes real sequence from noise.
 
-    export BIOX_API_KEY=...
+    export SILENT_OPERON_API_KEY=...
     python test/test_eh14x.py
 """
 
@@ -17,7 +17,7 @@ from __future__ import annotations
 import random
 import sys
 
-from biox import Client, BioXError
+from silentoperon import Client, SilentOperonError
 
 # A stretch of 18S rRNA. Real, conserved, and the sort of thing the model reads.
 ECHT = ("ATGCTTGTCTCAAAGATTAAGCCATGCATGTCTCAGTATAAGCTTTTACATGGCGAAACTGCGAATGGCTC"
@@ -112,7 +112,7 @@ def test_design_refuses(c: Client) -> bool:
     """Designing works for a fixed list and nothing else."""
     try:
         c.design("Homo", rounds=1)
-    except BioXError as exc:
+    except SilentOperonError as exc:
         return geslaagd("design refuses a target off the list", "not one of" in str(exc))
     return geslaagd("design refuses a target off the list", False, "it answered")
 
@@ -120,7 +120,7 @@ def test_design_refuses(c: Client) -> bool:
 if __name__ == "__main__":
     try:
         c = Client()
-    except BioXError as exc:
+    except SilentOperonError as exc:
         raise SystemExit(f"{exc}")
 
     tests = [test_reachable, test_real_beats_shuffled, test_conservation_shape,

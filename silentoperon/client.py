@@ -15,10 +15,10 @@ import urllib.request
 from typing import Any
 
 BASE = os.environ.get("BIOX_API_BASE", "https://bioxcompute.com")
-AGENT = "biox-python/0.1.0"
+AGENT = "silentoperon-python/0.1.0"
 
 
-class BioXError(RuntimeError):
+class SilentOperonError(RuntimeError):
     """The API said no, and the message says why."""
 
 
@@ -31,11 +31,11 @@ class Client:
 
     def __init__(self, api_key: str | None = None, base: str = BASE,
                  timeout: float = 120.0, retries: int = 3):
-        self.api_key = api_key or os.environ.get("BIOX_API_KEY")
+        self.api_key = api_key or os.environ.get("SILENT_OPERON_API_KEY")
         if not self.api_key:
-            raise BioXError(
+            raise SilentOperonError(
                 "No API key. Request one at https://bioxcompute.com/key and set it:\n"
-                "    export BIOX_API_KEY=...")
+                "    export SILENT_OPERON_API_KEY=...")
         self.base = base.rstrip("/")
         self.timeout = timeout
         self.retries = retries
@@ -136,11 +136,11 @@ class Client:
                     time.sleep(wacht)
                     wacht *= 2
                     continue
-                raise BioXError(f"HTTP {exc.code}: {melding}") from None
+                raise SilentOperonError(f"HTTP {exc.code}: {melding}") from None
             except (urllib.error.URLError, TimeoutError) as exc:
                 if poging < self.retries - 1:
                     time.sleep(wacht)
                     wacht *= 2
                     continue
-                raise BioXError(f"Could not reach {self.base}: {exc}") from None
-        raise BioXError("unreachable")
+                raise SilentOperonError(f"Could not reach {self.base}: {exc}") from None
+        raise SilentOperonError("unreachable")

@@ -7,7 +7,7 @@ silence. Reading answers it with the company the sequence keeps.
     python examples/04_place_unknown_reads.py reads.fasta
 """
 import sys
-from biox import Client
+from silentoperon import Client
 
 
 def fasta(path):

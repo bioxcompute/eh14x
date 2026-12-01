@@ -4,7 +4,7 @@
     python examples/03_design_a_probe.py Plasmodium
 """
 import sys
-from biox import Client
+from silentoperon import Client
 
 c = Client()
 

@@ -15,7 +15,7 @@ Access is by request: **[bioxcompute.com/request](https://bioxcompute.com/reques
 
 ```bash
 pip install -e .
-export BIOX_API_KEY=...        # request one at bioxcompute.com/key
+export SILENT_OPERON_API_KEY=...        # request one at bioxcompute.com/key
 ```
 
 The client needs nothing beyond the standard library. `numpy` only if you run
@@ -24,7 +24,7 @@ the evaluation.
 ## Quickstart
 
 ```python
-from biox import Client
+from silentoperon import Client
 
 c = Client()
 

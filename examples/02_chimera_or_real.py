@@ -7,7 +7,7 @@ out of date by the time you read it.
 
     python examples/02_chimera_or_real.py
 """
-from biox import Client
+from silentoperon import Client
 
 # Two 18S fragments. The second one is the first 150 bases of the first, with
 # 150 bases of a different lineage welded on: exactly what a PCR does when two
