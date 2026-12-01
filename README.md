@@ -230,7 +230,7 @@ ships.
 ```bibtex
 @software{eh14x,
   title  = {EH14 X: a sequence model for the named and the unnamed},
-  organization = {bioX},
+  organization = {Silent Operon},
   author = {Snooij, Niels Karel},
   year   = {2026},
   url    = {https://bioxcompute.com}
