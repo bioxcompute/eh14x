@@ -169,7 +169,7 @@ resemble one odd record, and gives a large group more chances to win by being
 large.
 
 The evaluation set is published. **[dark-taxa-novelty
-v1.0](https://github.com/bioxcompute/dark-taxa-novelty)** is the frozen split:
+v1.0](https://github.com/silentoperon/dark-taxa-novelty)** is the frozen split:
 1,760 sequences, forty whole taxa held out, CC-BY 4.0, with the baseline in one
 numpy file so the row above can be reproduced before anyone tries to beat it.
 Measured there, the baseline reaches 0.7741 on full reads, 0.7578 at 512 bases
