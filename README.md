@@ -72,9 +72,8 @@ means that baseline was too easy and the honest comparison is the one above.
 
 **Places sequence that has no name.** Take a litre of seawater and sequence what
 is in it. Below five hundred metres, most of what comes back matches nothing
-that has been described. The model reads a sequence the way you read
-handwriting, rather than looking it up, so an unnamed read still comes back with
-the company it keeps.
+that has been described. The model does not look a sequence up, it scores
+it, so an unnamed read still comes back placed next to its nearest relatives.
 
 **Writes probes that do not exist yet.** A search can only return sequences that
 are already in the data. The model writes one instead: it puts the difference
@@ -85,15 +84,14 @@ natural sequence occupies.
 
 Thirteen pathogens, every number measured, in [`probes/`](probes/) as FASTA and
 CSV. Eight are worth ordering. The other five are listed with the reason they
-are not, because a table where everything passes is a table nobody believes.
+are not.
 
 Each probe is 22 bases, unmodified, and can be ordered from any oligo supplier
 as written.
 
 **None has been near a bench.** Every number here is computational. The only
-thing that settles whether a probe works is a laboratory. If you run one, and it
-works or it does not, we would like to hear it, and we will publish the result
-either way.
+thing that settles whether a probe works is a laboratory. If you run one,
+tell us what happened. We publish negative results too.
 
 ## How it is measured
 
@@ -197,8 +195,8 @@ which is the point: a model trained only on named organisms has never seen the
 thing it is meant to recognise.
 
 Viruses that infect vertebrates are left out, along with toxin databases and
-functional annotations of pathogens. What a model has never read, it cannot
-write. The marker-gene corpus carries identity and not function.
+functional annotations of pathogens. The marker-gene corpus carries identity,
+not function, so the model has never seen the data a misuse would need.
 
 Whole taxa are held out of training for the evaluation, and the list comes from
 the same function that the evaluation uses to hold them out, so the two cannot

@@ -33,5 +33,5 @@ the background.
 None of these has been near a bench. Every number is computational. The only
 thing that settles whether a probe works is a laboratory.
 
-If you order one, we would like to hear what happened, and we will publish it
-either way. support@bioxcompute.com
+If you order one, tell us what happened: support@bioxcompute.com. We publish
+negative results too.
